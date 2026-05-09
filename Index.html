@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Glass - Sign In</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+
+            /* Background Image */
+            background: url('https://picsum.photos/1920/1080');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .card {
+            width: 350px;
+            padding: 40px;
+
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+
+            border-radius: 20px;
+
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+            color: white;
+        }
+
+        .card h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 14px;
+
+            border: none;
+            outline: none;
+
+            border-radius: 10px;
+
+            background: rgba(255, 255, 255, 0.1);
+
+            color: white;
+            font-size: 15px;
+        }
+
+        .input-box input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: #4f8ef7;
+            color: white;
+
+            font-size: 16px;
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    
+    <div class="card">
+        <h1>Sign In</h1>
+
+        <div class="input-box">
+            <input type="email" placeholder="Enter Email">
+        </div>
+
+        <div class="input-box">
+            <input type="password" placeholder="Enter Password">
+        </div>
+
+        <button>Login</button>
+    </div>
+
+    <script>
+
+        const button = document.querySelector("button");
+
+        button.addEventListener("click", function () {
+
+            // Get input values
+            const email = document.querySelector('input[type="email"]').value.trim();
+            const password = document.querySelector('input[type="password"]').value.trim();
+
+            // Email Regex
+            const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+            // Empty Email Check
+            if (email === "") {
+
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Email Required',
+                    text: 'Please enter your email address',
+                    confirmButtonColor: '#4f8ef7'
+                });
+
+                return;
+            }
+
+            // Invalid Email Check
+            if (!email.match(emailPattern)) {
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Invalid Email',
+                    text: 'Please enter a valid email address',
+                    confirmButtonColor: '#4f8ef7'
+                });
+
+                return;
+            }
+
+            // Password Empty Check
+            if (password === "") {
+
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Password Required',
+                    text: 'Please enter your password',
+                    confirmButtonColor: '#4f8ef7'
+                });
+
+                return;
+            }
+
+            // Password Length Check
+            if (password.length < 6) {
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Weak Password',
+                    text: 'Password must be at least 6 characters',
+                    confirmButtonColor: '#4f8ef7'
+                });
+
+                return;
+            }
+
+            // Username from email
+            const username = email.split("@")[0];
+
+            // Success Alert
+            Swal.fire({
+                icon: 'success',
+                title: 'Login Successful',
+                text: 'Welcome ' + username,
+                confirmButtonColor: '#4f8ef7'
+            });
+
+        });
+
+    </script>
+    </script>
+</body>
+
+</html>
